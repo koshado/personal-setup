@@ -16,7 +16,9 @@ lsblk -o NAME,SIZE,MODEL,FSTYPE,LABEL,MOUNTPOINT
 - [The disk name changed after a restart](#the-disk-name-changed-after-a-restart)
 - [The USB stick is missing from the boot menu](#the-usb-stick-is-missing-from-the-boot-menu)
 - [Ubuntu does not start after moving partitions](#ubuntu-does-not-start-after-moving-partitions)
-- [Windows is missing from the GRUB menu](#windows-is-missing-from-the-grub-menu)
+- [The PC stops at a `grub>` prompt after I removed an Ubuntu](#the-pc-stops-at-a-grub-prompt-after-i-removed-an-ubuntu)
+- [An old "ubuntu" entry is still in the boot menu](#an-old-ubuntu-entry-is-still-in-the-boot-menu)
+- [Windows or another Ubuntu is missing from the GRUB menu](#windows-or-another-ubuntu-is-missing-from-the-grub-menu)
 - [Can I keep a data partition that both systems use?](#can-i-keep-a-data-partition-that-both-systems-use)
 
 ## How do I merge several Ubuntu partitions into one?
@@ -180,10 +182,58 @@ sudo efibootmgr -c -d /dev/DISK -p EFI_PARTITION_NUMBER -L ubuntu -l '\EFI\ubunt
 **Ubuntu starts in emergency mode:** look in `/etc/fstab` for a line that points to a partition you deleted, and remove
 it.
 
-## Windows is missing from the GRUB menu
+## The PC stops at a `grub>` prompt after I removed an Ubuntu
+
+The PC still starts the menu of the Ubuntu you deleted. Your other systems are not damaged.
+
+**Windows is left:** open the PC's boot menu and pick Windows Boot Manager. Then put it first in the BIOS boot order.
+
+**Another Ubuntu is left:** list the partitions at the prompt:
+
+```
+ls
+```
+
+Try each one, such as `(hd0,gpt4)`, until this lists a file named `grub.cfg`:
+
+```
+ls (hd0,gpt4)/boot/grub/
+```
+
+Open that Ubuntu's menu with the same name:
+
+```
+configfile (hd0,gpt4)/boot/grub/grub.cfg
+```
+
+Once Ubuntu has started, make the change permanent:
+
+```
+sudo grub-install && sudo update-grub
+```
+
+## An old "ubuntu" entry is still in the boot menu
+
+It does no harm. To delete it, start Ubuntu, or the installer stick with Try Ubuntu, and list the entries:
+
+```
+sudo efibootmgr -v
+```
+
+If the command is missing, connect to the internet and run `sudo apt install efibootmgr`. Two Ubuntus can both be called
+"ubuntu". `BootCurrent` is the one running now, so don't delete that one. If you can't tell which entry is old, leave
+them all.
+
+Then put in the four characters after `Boot` in the old entry:
+
+```
+sudo efibootmgr -b NUMBER -B
+```
+
+## Windows or another Ubuntu is missing from the GRUB menu
 
 GRUB is the menu that lists the systems when the PC starts. You can always start Windows from the PC's own boot menu
-instead. To add it to GRUB, open the settings file:
+instead. To add a missing system to GRUB, start the Ubuntu whose menu shows and open the settings file:
 
 ```
 sudo nano /etc/default/grub

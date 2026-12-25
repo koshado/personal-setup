@@ -1,8 +1,11 @@
 # New Ubuntu PC setup for robotics
 
-For a PC that has only Windows, or an older Ubuntu to replace.
+For a PC that has Windows, Ubuntu or both.
 
 Coming from Windows? Follow the [Windows to Ubuntu guide](windows_to_ubuntu.md) first.
+
+Already have Ubuntu? To add a second one, or replace, upgrade or remove it, follow the
+[existing Ubuntu guide](existing_ubuntu.md) first.
 
 Something went wrong, or need to resize partitions? See the [FAQ](faq.md).
 
