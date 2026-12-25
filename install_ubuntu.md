@@ -101,6 +101,7 @@ The two versions have different installers. Choose:
 | Third-party software (drivers, media) | Turn on both | Turn it on |
 | Only Ubuntu on the disk | Erase disk and install Ubuntu | Erase disk and install Ubuntu |
 | Keep Windows on the same disk | Install Ubuntu alongside Windows Boot Manager | Same |
+| Keep the old Ubuntu, add this one | Install Ubuntu alongside, after [making space](existing_ubuntu.md#2-add-a-second-ubuntu) | Same |
 | Keep Windows, replace the old Ubuntu | Manual installation, steps below | Something else, steps below |
 | Keep an existing `/home` partition | Manual installation | Something else |
 
@@ -136,6 +137,8 @@ doesn't run on it. To stop the offers:
 ```
 sudo sed -i 's/^Prompt=.*/Prompt=never/' /etc/update-manager/release-upgrades
 ```
+
+To upgrade on purpose later, see section 4 of [existing_ubuntu.md](existing_ubuntu.md).
 
 **NVIDIA graphics card only.** Run `nvidia-smi`. If it doesn't list the card, install the driver and restart:
 
