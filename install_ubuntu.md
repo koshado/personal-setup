@@ -23,7 +23,7 @@ Each ROS release is built for one Ubuntu version, so choose the ROS first.
 - **Your Wi-Fi password.** If you keep Windows, also the BitLocker recovery key:
   https://account.microsoft.com/devices/recoverykey
 
-Download the `desktop-amd64.iso` for your version:
+Download the newest `desktop-amd64.iso` for your version:
 
 - 24.04: https://releases.ubuntu.com/24.04/
 - 20.04: https://releases.ubuntu.com/20.04/
@@ -34,7 +34,8 @@ If you write the stick on Windows, also get Rufus: https://rufus.ie
 
 Installing can erase the whole disk. Back up even if you plan to keep Windows.
 
-**From Windows:** copy Documents, Desktop, Downloads, Pictures and any project folders to `BACKUP`.
+**From Windows:** copy Documents, Desktop, Downloads, Pictures and any project folders to `BACKUP`. Also copy `.ssh` and
+`.gitconfig` from `C:\Users\YOUR_NAME` if they are there, and your files inside WSL if you use it.
 
 **From an old Ubuntu:** push your git work, then:
 
@@ -50,7 +51,9 @@ tar -tf /media/$USER/BACKUP/home.tar | tail -3
 ls -lh /media/$USER/BACKUP
 ```
 
-`home.tar` holds your SSH keys, so keep the drive somewhere safe. It doesn't hold files outside your home folder.
+`home.tar` doesn't hold files outside your home folder.
+
+The drive now holds your SSH keys, so keep it somewhere safe.
 
 Eject the drive and **unplug it until section 8**. The installer can pick it as the disk to install on.
 
@@ -88,6 +91,9 @@ Plug in the installer stick and restart. Press the boot menu key repeatedly as t
 
 If the screen stays black after you start Ubuntu, restart and choose "Ubuntu (safe graphics)".
 
+**20.04 stops with "Verifying shim SBAT data failed"?** A Windows update blocks the older Secure Boot file on this
+stick. Turn Secure Boot off in the BIOS and start from the stick again. Turn it back on after the update in section 8.
+
 ## 7. Install
 
 On a new laptop, choose Try Ubuntu first and check that Wi-Fi, sound and the touchpad work.
@@ -104,6 +110,10 @@ The two versions have different installers. Choose:
 | Keep the old Ubuntu, add this one | Install Ubuntu alongside, after [making space](existing_ubuntu.md#2-add-a-second-ubuntu) | Same |
 | Keep Windows, replace the old Ubuntu | Manual installation, steps below | Something else, steps below |
 | Keep an existing `/home` partition | Manual installation | Something else |
+
+**20.04 with Secure Boot on:** the third-party software option asks for a password. Choose one of at least 8 characters.
+At the first restart a blue screen appears: choose Enroll MOK and type that password. If you skip it, those drivers
+don't load.
 
 "Erase disk" also erases Windows if it is on that disk. When the installer finds an older Ubuntu, it preselects
 "alongside", which keeps the old one too.
@@ -131,8 +141,8 @@ Update, then restart:
 sudo apt update && sudo apt full-upgrade -y
 ```
 
-**If Ubuntu offers a newer version** ("Ubuntu 26.04 LTS Upgrade Available"), choose Don't Upgrade. Your ROS release
-doesn't run on it. To stop the offers:
+**If Ubuntu offers a newer version** (such as "Ubuntu 26.04 LTS Upgrade Available"), choose Don't Upgrade. Your
+ROS release doesn't run on it. To stop the offers:
 
 ```
 sudo sed -i 's/^Prompt=.*/Prompt=never/' /etc/update-manager/release-upgrades
@@ -160,8 +170,19 @@ sudo apt install -y build-essential cmake ninja-build gdb ccache git curl python
 - ROS 2 Jazzy: https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html
 - ROS 1 Noetic: https://wiki.ros.org/noetic/Installation/Ubuntu
 
-**Restore your files.** Plug in `BACKUP`, unpack the old home folder beside the new one, and copy back only what you
-need. Old settings files can break newer programs.
+Noetic is past its support date, so `rosdep` skips it. Where the page says `rosdep update`, run
+`rosdep update --include-eol-distros`.
+
+**Restore your files from Windows.** Plug in `BACKUP` and copy your folders to your home folder. If you saved SSH keys
+and git settings:
+
+```
+cp -r /media/$USER/BACKUP/.ssh /media/$USER/BACKUP/.gitconfig ~/
+chmod 700 ~/.ssh && chmod 600 ~/.ssh/*
+```
+
+**Restore your files from an old Ubuntu.** Plug in `BACKUP`, unpack the old home folder beside the new one, and copy
+back only what you need. Old settings files can break newer programs.
 
 ```
 mkdir ~/old_home

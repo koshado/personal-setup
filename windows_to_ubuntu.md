@@ -15,7 +15,8 @@ means moving the whole system.
 
 ## 2. Check Windows
 
-1. Press Win+R and run `msinfo32`. BIOS Mode must say **UEFI**.
+1. Press Win+R and run `msinfo32`. BIOS Mode must say **UEFI**. If it says Legacy, stop: this guide doesn't cover
+   that PC.
 2. See which drives are encrypted. In a terminal run as administrator:
 
    ```
@@ -68,6 +69,7 @@ Then do section 7, with these choices:
 - **Erase disk** is only for a disk without Windows. Recognise the disk by **model and size**, not by its device name.
 - **Manual:** select the unallocated space, add one Ext4 partition with mount point `/`, and set "Device for boot
   loader installation" to the disk Ubuntu goes on. Don't format an EFI partition that Windows uses.
+  If the disk is blank, 20.04 also needs an EFI System Partition of 512 MB; 24.04 adds it for you.
 
 With two disks, an EFI partition on the Ubuntu disk keeps the systems independent. 24.04 uses the one on the disk you
 set, and creates it if there is none. 20.04 can use the one on the Windows disk

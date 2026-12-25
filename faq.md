@@ -56,15 +56,18 @@ rmdir ~/ws && mv ~/ws_new ~/ws && df -h ~/ws
 The `df` line should end in `/`. If `rmdir` refuses, stop: the old partition is still mounted or the folder isn't empty.
 Open your projects and check that they work before you go on.
 
-**3. Back up the whole system** to an external drive. A copy of the workspace is not enough, because the main partition
-is about to move.
+**3. Back up the main partition** to an external drive. A copy of the workspace is not enough, because the main
+partition is about to move. Run this in the installed Ubuntu, not from the installer stick, which would back up itself.
 
 ```
 sudo tar --one-file-system --acls --xattrs --exclude=./swapfile --exclude=./swap.img -cpf /media/$USER/BACKUP/ubuntu-full.tar -C / . ./boot/efi
 ```
 
 "Socket ignored" and "file changed as we read it" are fine. "Cannot write" or "No space left" means the backup failed.
-Check that the whole file can be read:
+The backup leaves out other partitions. If you have a separate `/home`, or a data partition you will shrink, copy its
+files to the drive too.
+
+Check that the whole backup file can be read:
 
 ```
 sudo tar -tf /media/$USER/BACKUP/ubuntu-full.tar > /dev/null && echo OK
@@ -87,7 +90,7 @@ by size. Queue in this order:
 - The correct disk is selected.
 - The operations are in the order above.
 - The final sizes are right, with only a few MiB unallocated.
-- No partition on that disk has a key icon, which means it is mounted.
+- No partition on that disk has a key icon, which means it is in use. Right-click it > Unmount or Swapoff.
 - The charger is connected and the backup drive is unplugged.
 
 Nothing is written to the disk until you click Apply. Moving a large partition can take a long time and may look
@@ -120,8 +123,9 @@ them before you move the partition.
 
 ## GParted reports an error during Apply
 
-Don't retry, restart or format anything. Save the details from GParted and take a photo of the window. Find out which
-operation failed before you do anything else.
+Don't retry, restart or format anything. Save the details from GParted to a USB drive, because files saved in the live
+session are lost at a restart. Take a photo of the window too. Leave the PC on until you know which operation failed,
+and show that file to anyone you ask for help.
 
 ## How do I look at the Ubuntu partition from the installer stick?
 
@@ -179,8 +183,20 @@ number:
 sudo efibootmgr -c -d /dev/DISK -p EFI_PARTITION_NUMBER -L ubuntu -l '\EFI\ubuntu\shimx64.efi'
 ```
 
-**Ubuntu starts in emergency mode:** look in `/etc/fstab` for a line that points to a partition you deleted, and remove
-it.
+**Ubuntu starts in emergency mode:** `/etc/fstab` probably still has a line for a partition you deleted. Emergency mode
+often gives no way to log in, so fix it from the installer stick. Choose Try Ubuntu, find Ubuntu's partition with
+`lsblk -f`, and open the file:
+
+```
+sudo mount /dev/DISKpN /mnt
+sudo nano /mnt/etc/fstab
+```
+
+Delete the line, save, and unmount:
+
+```
+sudo umount /mnt
+```
 
 ## The PC stops at a `grub>` prompt after I removed an Ubuntu
 
@@ -214,15 +230,16 @@ sudo grub-install && sudo update-grub
 
 ## An old "ubuntu" entry is still in the boot menu
 
-It does no harm. To delete it, start Ubuntu, or the installer stick with Try Ubuntu, and list the entries:
+It does no harm. To delete it, start the Ubuntu you kept. Use the installer stick with Try Ubuntu only if no Ubuntu is
+left on the PC. List the entries:
 
 ```
 sudo efibootmgr -v
 ```
 
 If the command is missing, connect to the internet and run `sudo apt install efibootmgr`. Two Ubuntus can both be called
-"ubuntu". `BootCurrent` is the one running now, so don't delete that one. If you can't tell which entry is old, leave
-them all.
+"ubuntu". `BootCurrent` is the one running now, so don't delete that one. On the installer stick it is the stick itself.
+If you can't tell which entry is old, leave them all.
 
 Then put in the four characters after `Boot` in the old entry:
 
