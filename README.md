@@ -1,6 +1,6 @@
 # New Ubuntu PC setup for robotics
 
-For a PC that has Windows, Ubuntu or both.
+For a PC that has Windows, Ubuntu or both. It covers two versions: Ubuntu 24.04 for ROS 2 and 20.04 for ROS 1.
 
 Coming from Windows? Follow the [Windows to Ubuntu guide](windows_to_ubuntu.md) first.
 
@@ -20,13 +20,10 @@ shows what GCC uses if the project sets none.
 | Ubuntu | GCC | C++ if not set | C++20 | Python |
 |---|---|---|---|---|
 | 20.04 | 9 | C++14 | Only parts, set with `-std=c++2a` | 3.8 |
-| 22.04 | 11 | C++17 | Yes | 3.10 |
 | 24.04 | 13 | C++17 | Yes | 3.12 |
-| 26.04 | 15 | C++17 | Yes | 3.14 |
 
-The install guide covers 20.04 and 24.04. The VS Code setup also works on 26.04. Take note of these:
+Take note of these:
 
-- **22.04:** Ubuntu has no `clangd-18` or `clang-format-18` package. Get them from https://apt.llvm.org.
 - **20.04, debugging Python:** the newest Python Debugger extension needs a newer Python than 3.8. On its page in VS
   Code, choose Install Specific Version and pick a 2024.2 version.
 - **C or C++11 code, any Ubuntu:** formatting on save turns `1000000` into `1'000'000`, which needs C++14 or newer.

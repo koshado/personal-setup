@@ -69,10 +69,10 @@ mount point `/` there.
 
 ## 4. Upgrade in place
 
-Ubuntu upgrades one LTS version at a time: 20.04 to 22.04, then 22.04 to 24.04. Repeat the steps for each one, and stop
-at the version your ROS needs.
+Ubuntu upgrades one LTS version at a time, so 20.04 goes to 22.04 first, then to 24.04. Do the steps once for each, and
+stop at 24.04.
 
-1. Remove ROS. Put in your release, such as `humble`:
+1. Remove ROS. Put in your release, such as `noetic`:
 
    ```
    sudo apt remove '~nros-RELEASE-*' && sudo apt autoremove
