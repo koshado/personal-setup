@@ -2,6 +2,10 @@
 
 For a PC that has only Windows, or an older Ubuntu to replace.
 
+Coming from Windows? Follow the [Windows to Ubuntu guide](windows_to_ubuntu.md) first.
+
+Something went wrong, or need to resize partitions? See the [FAQ](faq.md).
+
 1. [install_ubuntu.md](install_ubuntu.md): which Ubuntu, what you need, backup, install, first packages.
 2. [setup_vscode.md](setup_vscode.md): VS Code for C++ and Python. Its config files are in `vscode/`.
 
