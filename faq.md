@@ -8,6 +8,7 @@ lsblk -o NAME,SIZE,MODEL,FSTYPE,LABEL,MOUNTPOINT
 ```
 
 - [How do I merge several Ubuntu partitions into one?](#how-do-i-merge-several-ubuntu-partitions-into-one)
+- [How do I restore the full backup?](#how-do-i-restore-the-full-backup)
 - [I queued GParted operations in the wrong order](#i-queued-gparted-operations-in-the-wrong-order)
 - [GParted shows a red "!" on some partitions](#gparted-shows-a-red--on-some-partitions)
 - [GParted reports an error during Apply](#gparted-reports-an-error-during-apply)
@@ -74,6 +75,7 @@ sudo tar -tf /media/$USER/BACKUP/ubuntu-full.tar > /dev/null && echo OK
 ```
 
 The file holds your saved logins and SSH keys unencrypted, so keep the drive somewhere safe. Eject and unplug it now.
+If you need the backup later, see [How do I restore the full backup?](#how-do-i-restore-the-full-backup)
 
 **4. Queue the changes in GParted.** Start from the installer stick, choose Try Ubuntu, open GParted and select the disk
 by size. Queue in this order:
@@ -102,6 +104,97 @@ stuck. Don't cancel it, close the lid or let the PC sleep.
 df -h / ~/ws
 ```
 
+## How do I restore the full backup?
+
+This is for `ubuntu-full.tar`, made in step 3 of
+[the merge entry](#how-do-i-merge-several-ubuntu-partitions-into-one). To restore `home.tar`, see section 8 of
+[install_ubuntu.md](install_ubuntu.md).
+
+### Only some files
+
+In the installed Ubuntu, plug in the backup drive. Unpack the folder you need beside your current files, then copy back
+what you want. The path starts with `./`, and searching a large backup takes a few minutes:
+
+```
+mkdir ~/restored
+tar -xf /media/$USER/BACKUP/ubuntu-full.tar -C ~/restored ./home/YOUR_NAME/FOLDER
+```
+
+### The whole system
+
+Use this when Ubuntu's partition is damaged or gone. It erases that partition, so first copy off any newer files
+[you can still read](#how-do-i-look-at-the-ubuntu-partition-from-the-installer-stick).
+
+**1. Start from an installer stick with the same Ubuntu version as the backup.** A newer one can create a partition that
+the old Ubuntu's GRUB can't read. Choose Try Ubuntu, plug in the backup drive and open it in Files.
+
+**2. Find the old UUID.** This prints the old `/etc/fstab`. You need the UUID on the line for `/`:
+
+```
+tar --occurrence=1 -xOf /media/$USER/BACKUP/ubuntu-full.tar ./etc/fstab
+```
+
+**3. Find Ubuntu's partition** by size and model. If it is gone, make a new ext4 partition in the unallocated space with
+GParted.
+
+```
+lsblk -o NAME,SIZE,MODEL,FSTYPE,LABEL,MOUNTPOINT
+```
+
+**4. Format it with the old UUID,** so the boot files and `/etc/fstab` still find it. This erases the partition, so
+check the name again before you press Enter:
+
+```
+sudo mkfs.ext4 -U OLD_UUID /dev/DISKpN
+```
+
+**5. Mount it.** The second command must show your partition. If it prints nothing, stop, or the backup unpacks into the
+live session:
+
+```
+sudo mount /dev/DISKpN /mnt
+findmnt /mnt
+```
+
+**6. Unpack the backup.** This leaves the EFI partition as it is, because Windows may use it too:
+
+```
+sudo tar --acls --xattrs --xattrs-include='*' --numeric-owner --exclude=./boot/efi -xpf /media/$USER/BACKUP/ubuntu-full.tar -C /mnt
+sudo mkdir -p /mnt/boot/efi
+sudo umount /mnt
+```
+
+`tar` should print no errors. `umount` can take a few minutes while the last files are written. Then restart without the
+stick. If the PC doesn't find Ubuntu, see [the entry on that](#ubuntu-does-not-start-after-moving-partitions).
+
+**7. Make the swap file again.** The backup leaves it out. In the restored Ubuntu, see its name, which is `/swapfile` or
+`/swap.img`:
+
+```
+grep swap /etc/fstab
+```
+
+Put that name in all four places:
+
+```
+sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+```
+
+**If the EFI partition was erased too,** make a 512 MB FAT32 partition in GParted and give it the `boot` and `esp`
+flags. Do this after step 6. `DISKpN` is Ubuntu's partition and `DISKpE` the new EFI partition:
+
+```
+sudo mount /dev/DISKpN /mnt
+sudo mount /dev/DISKpE /mnt/boot/efi
+sudo tar -xf /media/$USER/BACKUP/ubuntu-full.tar -C /mnt ./boot/efi/EFI/ubuntu
+lsblk -f
+sudo nano /mnt/etc/fstab
+```
+
+In the `/boot/efi` line, put the new EFI partition's UUID from `lsblk -f`. Then run `sudo umount -R /mnt` and create the
+boot entry as in [the entry on Ubuntu not starting](#ubuntu-does-not-start-after-moving-partitions). This brings
+back only Ubuntu; if Windows started from the same EFI partition, repair it with a Windows installer stick.
+
 ## I queued GParted operations in the wrong order
 
 If you haven't clicked Apply, nothing has changed. Use Undo to remove operations from the end of the list, or close
@@ -125,7 +218,8 @@ them before you move the partition.
 
 Don't retry, restart or format anything. Save the details from GParted to a USB drive, because files saved in the live
 session are lost at a restart. Take a photo of the window too. Leave the PC on until you know which operation failed,
-and show that file to anyone you ask for help.
+and show that file to anyone you ask for help. If Ubuntu's partition can't be saved,
+[restore the full backup](#how-do-i-restore-the-full-backup).
 
 ## How do I look at the Ubuntu partition from the installer stick?
 
