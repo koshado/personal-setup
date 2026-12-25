@@ -29,6 +29,7 @@ Take note of these:
 - **C or C++11 code, any Ubuntu:** formatting on save turns `1000000` into `1'000'000`, which needs C++14 or newer.
   Delete the `IntegerLiteralSeparator` block at the end of the `.clang-format` you copied.
 - **Debugging a ROS node:** in `launch.json`, set `program` to the built file: `install/PKG/lib/PKG/NODE` for ROS 2,
-  `devel/lib/PKG/NODE` for ROS 1.
+  `devel/lib/PKG/NODE` for ROS 1. Start VS Code with `code .` from a terminal where the workspace is sourced, or the
+  node can't find its libraries.
 
 Keep a copy of this folder on the backup drive, and open it on your phone or another PC while you install.
