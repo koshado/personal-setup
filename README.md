@@ -7,7 +7,8 @@ Coming from Windows? Follow the [Windows to Ubuntu guide](windows_to_ubuntu.md) 
 Already have Ubuntu? To add a second one, or replace, upgrade or remove it, follow the
 [existing Ubuntu guide](existing_ubuntu.md) first.
 
-Something went wrong, or need to resize partitions? See the [FAQ](faq.md).
+Something went wrong? For partitions and booting, see the [FAQ](faq.md). For drivers, Wi-Fi, packages and ROS, see
+[Problems after installing](troubleshooting.md).
 
 1. [install_ubuntu.md](install_ubuntu.md): which Ubuntu, what you need, backup, install, first packages.
 2. [setup_vscode.md](setup_vscode.md): VS Code for C++ and Python. Its config files are in `vscode/`.

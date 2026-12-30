@@ -1,5 +1,7 @@
 # Partition and boot FAQ
 
+For drivers, Wi-Fi, packages and ROS, see [Problems after installing](troubleshooting.md).
+
 `DISK` and `DISKpN` stand for your own disk and partition names. `DISKpN` is partition number N on an NVMe disk; a SATA
 disk has no `p`, as in `/dev/sda3`. Find yours by size and model each time you start the PC:
 

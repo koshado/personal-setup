@@ -1,5 +1,7 @@
 # Install Ubuntu from USB
 
+Once Ubuntu runs and something doesn't work, see [Problems after installing](troubleshooting.md).
+
 ## 1. Choose the version
 
 Each ROS release is built for one Ubuntu version, so choose the ROS first.
