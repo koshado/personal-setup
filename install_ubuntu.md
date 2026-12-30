@@ -162,7 +162,7 @@ password. If you skip it, the driver doesn't load.
 **C++ and Python tools:**
 
 ```
-sudo apt install -y build-essential cmake ninja-build gdb ccache git curl python3-venv clangd-18 clang-format-18 fonts-firacode
+sudo apt install -y build-essential cmake ninja-build gdb ccache git curl python3-venv clangd-18 fonts-firacode
 ```
 
 **ROS:** follow the official page for your version.
