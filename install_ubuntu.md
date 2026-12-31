@@ -1,5 +1,7 @@
 # Install Ubuntu from USB
 
+Once Ubuntu runs and something doesn't work, see [Problems after installing](troubleshooting.md).
+
 ## 1. Choose the version
 
 Each ROS release is built for one Ubuntu version, so choose the ROS first.
@@ -162,7 +164,7 @@ password. If you skip it, the driver doesn't load.
 **C++ and Python tools:**
 
 ```
-sudo apt install -y build-essential cmake ninja-build gdb ccache git curl python3-venv clangd-18 clang-format-18 fonts-firacode
+sudo apt install -y build-essential cmake ninja-build gdb ccache git curl python3-venv clangd-18 fonts-firacode
 ```
 
 **ROS:** follow the official page for your version.

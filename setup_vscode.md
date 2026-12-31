@@ -15,15 +15,14 @@ VS Code then updates with the rest of the system.
 ## 2. Extensions
 
 ```
-code --install-extension llvm-vs-code-extensions.vscode-clangd --install-extension ms-vscode.cpptools --install-extension ms-vscode.cmake-tools --install-extension xaver.clang-format --install-extension ms-python.python --install-extension charliermarsh.ruff
+code --install-extension llvm-vs-code-extensions.vscode-clangd --install-extension ms-vscode.cpptools --install-extension ms-vscode.cmake-tools --install-extension ms-python.python --install-extension charliermarsh.ruff
 ```
 
 | Extension | Used for |
 |---|---|
-| clangd | C++ completion, go to definition, warnings |
+| clangd | C++ completion, go to definition, warnings, formatting on save |
 | C/C++ (cpptools) | C++ debugger only; its completion is turned off |
 | CMake Tools | Configure, build, run and debug CMake projects |
-| Clang-Format | Formats C++ on save |
 | Python | Python completion and debugger |
 | Ruff | Python warnings and formatting |
 
